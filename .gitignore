@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Models & Large Files
+models/*/adapter/
+output/*/adapter/
+output/*/dataset/
+output/*/checkpoints/
+*.safetensors
+*.bin
+*.gguf
+
+# HuggingFace cache
+cache/
+
+
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+output/*/logs/
+
+# Keep directory structures
+!models/.gitkeep
+!chats/.gitkeep
+!output/.gitkeep
+
+# Unsloth build cache
+unsloth_compiled_cache/
+
+# Environment
+.env
+.env.local
+output/
+
+!output/.gitkeep
+
+# Private exports, derived data and local training state
+chats/*
+!chats/.gitkeep
+models/*
+!models/.gitkeep
+*.zip
+*.txt
+!requirements*.txt
+*.json
+*.jsonl
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.csv
+.env.*
+wandb/
+runs/

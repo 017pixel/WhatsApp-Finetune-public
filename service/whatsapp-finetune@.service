@@ -1,0 +1,31 @@
+# Template für systemd-Service
+# Wird von main_manager.py dynamisch mit korrekten Pfaden installiert.
+# Manuelle Installation:
+#   1. Pfade in ExecStart & WorkingDirectory anpassen
+#   2. sudo cp whatsapp-finetune@.service /etc/systemd/system/
+#   3. sudo systemctl daemon-reload
+#   4. sudo systemctl start whatsapp-finetune@<modell_name>
+
+[Unit]
+Description=WhatsApp Finetune - %I
+After=network.target
+Wants=network-online.target
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=CHANGE_ME
+WorkingDirectory=CHANGE_ME
+ExecStart=/absolute/path/to/venv/bin/python main_manager.py --train-background %I
+Restart=on-failure
+RestartSec=15
+TimeoutStartSec=infinity
+TimeoutStopSec=120
+KillSignal=SIGINT
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
